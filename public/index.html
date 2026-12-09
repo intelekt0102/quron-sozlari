@@ -1,227 +1,578 @@
 <!DOCTYPE html>
 <html lang="uz">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Qur'on so'zlari audio ro'yxati</title>
-<meta name="claude:search" content="Qur'on so'zlari statistik lug'atidagi har bir so'z uchun quranwbw audio havolalari jadvali. Kitob sahifasi bo'yicha varaqlanadi, so'z yoki sahifa raqami bilan qidiriladi, har bir qatorda kitobdan kesilgan so'z rasmi, topilgan so'z, oyat joyi va audio havola bor; so'z va joyni tahrirlab, tuzatishlarni saqlash mumkin. Konkordans, so'zlar indeksi, audio lug'at.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
-<style>
-/* VOICE: calm reference tool, a scholar's working ledger
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Qur'on so'zlari audio ro'yxati</title>
+  <meta name="claude:search"
+    content="Qur'on so'zlari statistik lug'atidagi har bir so'z uchun quranwbw audio havolalari jadvali. Kitob sahifasi bo'yicha varaqlanadi, so'z yoki sahifa raqami bilan qidiriladi, har bir qatorda kitobdan kesilgan so'z rasmi, topilgan so'z, oyat joyi va audio havola bor; so'z va joyni tahrirlab, tuzatishlarni saqlash mumkin. Konkordans, so'zlar indeksi, audio lug'at.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans:wght@400;600&display=swap"
+    rel="stylesheet">
+  <style>
+    /* VOICE: calm reference tool, a scholar's working ledger
    IDEA: the printed concordance itself, blue-ruled table columns on paper
    PICTURE: the live ledger rows, each pairing the book's own scanned word with the Quran word found for it
    COLOUR and TYPE: paper white, ink, the book's ruling blue; Amiri for Arabic, Noto Sans for Uzbek
    LAYOUT: title strip, controls, then the ruled list one book page at a time */
-:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#10141b);--ink:light-dark(#1b1f27,#e8ebf0);--mut:light-dark(#5d6472,#9aa3b2);--rule:light-dark(#2f6fb5,#5b93d6);--soft:light-dark(#e9f0f9,#18212e);--card:light-dark(#ffffff,#151b25);--ok:light-dark(#1f7a4d,#5cc48f);--mid:light-dark(#9a6a00,#e0b44a);--bad:light-dark(#b3261e,#f08a82)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
-.ar{font-family:Amiri,"Noto Naskh Arabic",serif;direction:rtl}
-button,input,select{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--rule);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#fbfaf6, #10141b);
+      --ink: light-dark(#1b1f27, #e8ebf0);
+      --mut: light-dark(#5d6472, #9aa3b2);
+      --rule: light-dark(#2f6fb5, #5b93d6);
+      --soft: light-dark(#e9f0f9, #18212e);
+      --card: light-dark(#ffffff, #151b25);
+      --ok: light-dark(#1f7a4d, #5cc48f);
+      --mid: light-dark(#9a6a00, #e0b44a);
+      --bad: light-dark(#b3261e, #f08a82)
+    }
+
+    :root[data-theme=light] {
+      color-scheme: light
+    }
+
+    :root[data-theme=dark] {
+      color-scheme: dark
+    }
+
+    * {
+      box-sizing: border-box;
+      min-width: 0
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.55 "Noto Sans", system-ui, sans-serif;
+      overflow-x: clip
+    }
+
+    .ar {
+      font-family: Amiri, "Noto Naskh Arabic", serif;
+      direction: rtl
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+      color: inherit
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--rule);
+      outline-offset: 2px
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important
+      }
+    }
+  </style>
 </head>
+
 <body>
-<style>
-.top{background:var(--rule);color:#fff;padding:8px max(4vw,16px)}
-.stats{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px}
-.stats b{font-size:15px;margin-inline-end:4px}
-</style>
-<header class="top">
-  <div class="stats" id="stats"><span>Yuklanmoqda…</span></div>
-</header>
+  <style>
+    .top {
+      background: var(--rule);
+      color: #fff;
+      padding: 8px max(4vw, 16px)
+    }
 
-<style>
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--rule);padding:10px max(4vw,16px);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.bar input[type=search]{flex:1 1 240px;height:44px;border:1px solid var(--rule);border-radius:8px;padding:0 12px;background:var(--card);font-size:16px}
-.pg{display:flex;gap:6px;align-items:center}
-.pg input{width:84px;height:44px;border:1px solid var(--rule);border-radius:8px;padding:0 8px;background:var(--card);font-size:16px;text-align:center}
-.btn{height:44px;min-width:44px;padding:0 12px;border:1px solid var(--rule);border-radius:8px;background:var(--card);cursor:pointer}
-.btn:hover{background:var(--soft)}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--rule);background:var(--card);cursor:pointer;font-size:14px}
-.chip[aria-pressed=true]{background:var(--rule);color:#fff}
-.info{padding:8px max(4vw,16px);color:var(--mut);font-size:14px}
-</style>
-<div class="bar">
-  <input type="search" id="q" placeholder="Qidirish: arabcha so'z, ildiz yoki 24:31" aria-label="Qidirish">
-  <div class="pg">
-    <button class="btn" id="prev" aria-label="Oldingi sahifa">‹</button>
-    <input id="page" type="number" min="1" max="1862" value="1" aria-label="Kitob sahifasi">
-    <button class="btn" id="next" aria-label="Keyingi sahifa">›</button>
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 18px;
+      font-size: 13px
+    }
+
+    .stats b {
+      font-size: 15px;
+      margin-inline-end: 4px
+    }
+  </style>
+  <header class="top">
+    <div class="stats" id="stats"><span>Yuklanmoqda…</span></div>
+  </header>
+
+  <style>
+    .bar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: var(--bg);
+      border-bottom: 2px solid var(--rule);
+      padding: 10px max(4vw, 16px);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center
+    }
+
+    .bar input[type=search] {
+      flex: 1 1 240px;
+      height: 44px;
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 0 12px;
+      background: var(--card);
+      font-size: 16px
+    }
+
+    .pg {
+      display: flex;
+      gap: 6px;
+      align-items: center
+    }
+
+    .pg input {
+      width: 84px;
+      height: 44px;
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 0 8px;
+      background: var(--card);
+      font-size: 16px;
+      text-align: center
+    }
+
+    .btn {
+      height: 44px;
+      min-width: 44px;
+      padding: 0 12px;
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      background: var(--card);
+      cursor: pointer
+    }
+
+    .btn:hover {
+      background: var(--soft)
+    }
+
+    .chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap
+    }
+
+    .chip {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 18px;
+      border: 1px solid var(--rule);
+      background: var(--card);
+      cursor: pointer;
+      font-size: 14px
+    }
+
+    .chip[aria-pressed=true] {
+      background: var(--rule);
+      color: #fff
+    }
+
+    .info {
+      padding: 8px max(4vw, 16px);
+      color: var(--mut);
+      font-size: 14px
+    }
+  </style>
+  <div class="bar">
+    <input type="search" id="q" placeholder="Qidirish: arabcha so'z, ildiz yoki 24:31" aria-label="Qidirish">
+    <div class="pg">
+      <button class="btn" id="prev" aria-label="Oldingi sahifa">‹</button>
+      <input id="page" type="number" min="1" max="1862" value="1" aria-label="Kitob sahifasi">
+      <button class="btn" id="next" aria-label="Keyingi sahifa">›</button>
+    </div>
+    <div class="chips" id="chips">
+      <button class="chip" data-c="all" aria-pressed="true">Hammasi</button>
+      <button class="chip" data-c="check" aria-pressed="false">Tekshirish kerak</button>
+      <button class="chip" data-c="fixed" aria-pressed="false">Tuzatilganlar</button>
+    </div>
+    <button class="btn" id="all">▶ Sahifani ketma-ket tinglash</button>
   </div>
-  <div class="chips" id="chips">
-    <button class="chip" data-c="all" aria-pressed="true">Hammasi</button>
-    <button class="chip" data-c="check" aria-pressed="false">Tekshirish kerak</button>
-    <button class="chip" data-c="fixed" aria-pressed="false">Tuzatilganlar</button>
-  </div>
-  <button class="btn" id="all">▶ Sahifani ketma-ket tinglash</button>
-</div>
-<div class="info"><span id="info"></span> <span class="keys">· klaviaturada &lt; oldingi, &gt; keyingi sahifa</span> <span id="saved"></span></div>
+  <div class="info"><span id="info"></span> <span class="keys">· klaviaturada &lt; oldingi, &gt; keyingi sahifa</span>
+    <span id="saved"></span></div>
 
-<style>
-.list{padding:0 max(4vw,16px) 40px;max-width:1240px}
-.row{display:grid;grid-template-columns:150px minmax(0,1fr) 210px;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)}
-.crop{width:150px;background-repeat:no-repeat;border:1px solid var(--soft);border-radius:4px;background-color:#fff}
-.word{font-size:30px;line-height:1.3;text-align:right}
-input.word{width:100%;border:1px solid transparent;border-radius:6px;background:transparent;padding:0 6px;height:50px}
-input.word:hover{border-color:var(--soft)}input.word:focus{border-color:var(--rule);background:var(--card)}
-input.word.ed{color:var(--ok)}
-.keys{font-size:12px;color:var(--mut)}
-#saved{color:var(--ok);font-size:13px}
-.meta{font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:2px}
-.meta .ar{font-size:16px;color:var(--ink)}
-.locs{font-size:12px;color:var(--mut);margin-top:3px;overflow-wrap:anywhere}
-.act{display:flex;flex-direction:column;gap:6px;align-items:stretch}
-.play{border:0;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:8px;background:var(--rule);color:#fff;text-decoration:none;font-weight:600}
-.play svg{width:14px;height:14px}.play.on{background:var(--ok)}.play.err{background:var(--bad)}
-.fix{display:flex;gap:6px}
-.fix input{width:100%;height:36px;border:1px solid var(--soft);border-radius:6px;padding:0 8px;background:var(--card);font-size:14px}
-.badge{font-size:12px;font-weight:600}
-.b-yuqori{color:var(--ok)}.b-orta{color:var(--mid)}.b-past,.b-topilmadi{color:var(--bad)}
-.pghead{margin:22px 0 2px;font-size:14px;color:var(--rule);font-weight:600;border-bottom:3px double var(--rule);padding-bottom:4px}
-.empty{padding:40px 0;color:var(--mut)}
-@media(max-width:640px){.row{grid-template-columns:120px minmax(0,1fr)}.act{grid-column:1/-1}.crop{width:120px;background-size:120px auto!important}.word{font-size:26px}}
-</style>
-<main class="list" id="list"><p class="empty" id="load">Ma'lumot yuklanmoqda…</p></main>
+  <style>
+    .list {
+      padding: 0 max(4vw, 16px) 40px;
+      max-width: 1240px
+    }
 
-<style>
-.foot{padding:20px max(4vw,16px) 40px;border-top:2px solid var(--rule);color:var(--mut);font-size:14px;max-width:1240px}
-.foot textarea{width:100%;min-height:90px;margin-top:8px;border:1px solid var(--soft);border-radius:6px;background:var(--card);font:13px/1.4 ui-monospace,monospace;padding:8px}
-</style>
-<footer class="foot">
-  <p><b>Tuzatishlar.</b> Arabcha so'zni bosib, to'g'rilab yozing. Audio joyini esa o'ng tomondagi maydonga <code>sura:oyat:so'z</code> ko'rinishida yozing. Har bir tuzatish darhol shu brauzerda saqlanadi serverga yuboriladi: sahifani istalgan qurilmada ochganda ham joyida turadi. Internet uzilsa, tuzatish brauzerda kutib turadi va keyin yuboriladi.</p>
-  <p><label for="tok"><b>Tahrirlash paroli</b> (Railway'dagi EDIT_TOKEN):</label><br>
-  <input id="tok" type="password" autocomplete="current-password" style="height:44px;border:1px solid var(--rule);border-radius:8px;padding:0 10px;background:var(--card);font-size:16px;width:min(320px,100%)">
-  <button class="btn" id="tokbtn">Saqlash va tekshirish</button> <span id="tokmsg"></span></p>
-  <p><button class="btn" id="backup">Zaxira faylga saqlash</button> <label class="btn" style="display:inline-flex;align-items:center">Zaxiradan tiklash<input type="file" id="restore" accept=".json,application/json" hidden></label> <button class="btn" id="copy">Tuzatishlarni CSV qilib nusxalash</button> <span id="copied"></span></p>
-  <textarea id="csv" readonly aria-label="Tuzatishlar CSV" hidden></textarea>
-  <p>Ma'lumot manbalari: kitob skanerlari (OCR), Quranic Arabic Corpus (corpus.quran.com), audio — audios.quranwbw.com. "Tekshirish kerak" belgisi avtomatik moslashtirish ishonchsiz bo'lgan qatorlarni ko'rsatadi.</p>
-</footer>
+    .row {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr) 210px;
+      gap: 14px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--rule)
+    }
 
-<script>
-{
-const $=s=>document.querySelector(s);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let D=[],byPage=new Map(),fixes={},mode='all',page=1;
-try{fixes=JSON.parse(localStorage.getItem('qw-fixes')||'{}')}catch(e){fixes={}}
-for(const k in fixes){if(typeof fixes[k]==='string')fixes[k]={loc:fixes[k]}}
-const nfix=()=>Object.keys(fixes).length;
-let token='',pending=new Set(),timer=null,editable=true;
-try{token=localStorage.getItem('qw-token')||'';pending=new Set(JSON.parse(localStorage.getItem('qw-pending')||'[]'))}catch(e){}
-const status=(t,bad)=>{const el=$('#saved');el.textContent=t;el.style.color=bad?'var(--bad)':'var(--ok)'};
-const storeLocal=()=>{try{localStorage.setItem('qw-fixes',JSON.stringify(fixes));localStorage.setItem('qw-pending',JSON.stringify([...pending]))}catch(e){}};
-async function flush(){
-  clearTimeout(timer);timer=null;
-  if(!pending.size)return;
-  if(!token){status(`Parol kiritilmagan — ${pending.size} ta tuzatish hozircha faqat shu brauzerda (pastda parolni kiriting)`,true);return}
-  const keys=[...pending];const body=keys.map(k=>({key:k,loc:(fixes[k]||{}).loc||'',word:(fixes[k]||{}).word||''}));
-  status('Saqlanmoqda…');
-  try{
-    const r=await fetch('/api/fixes',{method:'POST',headers:{'Content-Type':'application/json','X-Edit-Token':token},body:JSON.stringify(body)});
-    const j=await r.json().catch(()=>({}));
-    if(!r.ok){status(`⚠ Serverga saqlanmadi: ${j.error||r.status}. Tuzatish shu brauzerda turibdi.`,true);return}
-    keys.forEach(k=>pending.delete(k));storeLocal();
-    status(`✓ serverga saqlandi (${nfix()} ta tuzatish)`);
-  }catch(e){status('⚠ Internet yo\'q — tuzatish shu brauzerda turibdi, keyinroq yuboriladi',true);timer=setTimeout(flush,15000)}
-}
-const save=(k)=>{if(k)pending.add(k);storeLocal();clearTimeout(timer);timer=setTimeout(flush,700);status('Saqlanmoqda…')};
-window.addEventListener('online',flush);
-window.addEventListener('beforeunload',e=>{if(pending.size&&token){flush()}});
-const fx=r=>fixes[key(r)]||{};
-function setFix(k,field,v){const f=Object.assign({},fixes[k]);delete f.updated;if(v)f[field]=v;else delete f[field];if(f.loc||f.word)fixes[k]=f;else delete fixes[k];save(k)}
-const CL={yuqori:'yuqori',"o'rta":'orta',past:'past',topilmadi:'topilmadi'};
-const LB={yuqori:'Ishonchli',"o'rta":'Tekshiring',past:'Tekshiring',topilmadi:'Topilmadi'};
-const url=l=>{const m=/^(\d+):(\d+):(\d+)$/.exec(l||'');if(!m)return '';const p=(n)=>String(n).padStart(3,'0');return `https://audios.quranwbw.com/words/${+m[1]}/${p(m[1])}_${p(m[2])}_${p(m[3])}.mp3`};
-const key=r=>r[0]+'-'+r[1];
-const strip=s=>s.normalize('NFC').replace(/[ؐ-ًؚ-ٰٟۖ-ۭـ]/g,'').replace(/[أإآٱ]/g,'ا');
-const play='<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z" fill="currentColor"/></svg>';
-function rowHTML(r,i){
-  const [pg,ser,cnt,word,root,loc,conf,note,locs,sh,y,h]=r;
-  const F=fx(r),f=F.loc||F.word,L=F.loc||loc,u=url(L);
-  const crop=sh==null?'<div class="crop" style="height:40px"></div>':`<div class="crop" style="height:${h}px;background-image:url(s/${String(sh).padStart(2,'0')}.jpg);background-position:0 -${y}px" role="img" aria-label="Kitobdagi so'z rasmi"></div>`;
-  const ls=locs.split(' ');
-  return `<div class="row">${crop}<div><input class="word ar${F.word?' ed':''}" data-w="${esc(key(r))}" value="${esc(F.word||word)}" placeholder="—" aria-label="Arabcha so'z" title="${F.word?'Asl: '+esc(word):'Bosib tahrirlang'}">
-  <div class="meta"><span>№ ${esc(ser)}</span><span>soni: ${esc(cnt??'?')}</span>${root?`<span>ildiz: <span class="ar">${esc(root)}</span></span>`:''}<span class="badge b-${f?'yuqori':CL[conf]}">${f?'Tuzatilgan':LB[conf]}</span>${note&&!f?`<span>${esc(note)}</span>`:''}</div>
-  <div class="locs">Kitobdagi joylar: ${esc(ls.slice(0,12).join(', '))}${ls.length>12?` … (+${ls.length-12})`:''}</div></div>
-  <div class="act">${u?`<button class="play" data-u="${u}">${play} ${esc(L)}</button>`:'<span class="play" style="opacity:.4">audio yo\'q</span>'}
-  <div class="fix"><input data-k="${esc(key(r))}" value="${esc(F.loc||'')}" placeholder="Tuzatish: s:o:s" aria-label="To'g'ri joy"></div></div></div>`;
-}
-function show(){
-  const q=$('#q').value.trim();let rows,head='';
-  const pass=r=>mode==='all'||(mode==='check'&&!fixes[key(r)]&&r[6]!=='yuqori')||(mode==='fixed'&&!!fixes[key(r)]);
-  if(q){
-    const n=strip(q);const isLoc=/^\d+:\d+(:\d+)?$/.test(q);
-    rows=D.filter(r=>pass(r)&&(isLoc?(' '+r[8]+' ').includes(' '+q.split(':').slice(0,2).join(':')+' ')||r[5].startsWith(q):(strip(fx(r).word||r[3]).includes(n)||strip(r[3]).includes(n)||strip(r[4]).includes(n))));
-    head=`"${q}" bo'yicha ${rows.length} ta natija`+(rows.length>300?' (birinchi 300 tasi)':'');
-    rows=rows.slice(0,300);
-  }else if(mode!=='all'){
-    rows=D.filter(pass);head=`${rows.length} ta qator`+(rows.length>300?` · ${page}-sahifadan boshlab 300 tasi`:'');
-    const s=rows.findIndex(r=>r[0]>=page);rows=rows.slice(Math.max(0,s),Math.max(0,s)+300);
-  }else{rows=byPage.get(page)||[];head=`${page}-sahifa · ${rows.length} ta so'z`}
-  $('#info').textContent=head;
-  let out='',last=null;
-  rows.forEach(r=>{if(r[0]!==last){out+=`<div class="pghead">Kitob sahifasi ${r[0]}</div>`;last=r[0]}out+=rowHTML(r)});
-  $('#list').innerHTML=out||'<p class="empty">Bu yerda so\'z yo\'q. Boshqa sahifani tanlang yoki qidiruvni o\'zgartiring.</p>';
-  try{localStorage.setItem('qw-page',page)}catch(e){}
-}
-function setPage(p){page=Math.min(1862,Math.max(1,p|0||1));$('#page').value=page;$('#q').value='';show();window.scrollTo({top:0})}
-let au=new Audio(),cur=null,queue=null;
-function playBtn(b){if(cur)cur.classList.remove('on');cur=b;b.classList.add('on');b.classList.remove('err');au.src=b.dataset.u;au.play().catch(()=>{b.classList.add('err')})}
-au.onended=()=>{if(cur)cur.classList.remove('on');if(queue){const all=[...document.querySelectorAll('.play[data-u]')];const i=all.indexOf(cur);if(i>=0&&i<all.length-1){all[i+1].scrollIntoView({block:'center'});playBtn(all[i+1])}else{queue=null;$('#all').textContent='▶ Sahifani ketma-ket tinglash'}}};
-au.onerror=()=>{if(cur)cur.classList.add('err');if(queue)au.onended()};
-$('#list').addEventListener('click',e=>{const b=e.target.closest('.play[data-u]');if(b){queue=null;$('#all').textContent='▶ Sahifani ketma-ket tinglash';playBtn(b)}});
-$('#all').onclick=()=>{if(queue){queue=null;au.pause();$('#all').textContent='▶ Sahifani ketma-ket tinglash';return}const f=document.querySelector('.play[data-u]');if(f){queue=1;$('#all').textContent='■ To\'xtatish';playBtn(f)}};
-$('#prev').onclick=()=>setPage(page-1);$('#next').onclick=()=>setPage(page+1);
-$('#page').onchange=e=>setPage(+e.target.value);
-let t;$('#q').oninput=()=>{clearTimeout(t);t=setTimeout(show,250)};
-$('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;mode=b.dataset.c;for(const c of document.querySelectorAll('.chip'))c.setAttribute('aria-pressed',c===b);show()};
-const orig=k=>{const r=D.find(x=>key(x)===k);return r?r[3]:''};
-$('#list').addEventListener('input',e=>{const w=e.target.closest('input[data-w]');if(!w)return;const v=w.value.trim();
-  setFix(w.dataset.w,'word',v&&v!==orig(w.dataset.w)?v:'');w.classList.toggle('ed',!!(fixes[w.dataset.w]||{}).word)});
-$('#list').addEventListener('change',e=>{const i=e.target.closest('input[data-k]');if(!i)return;const v=i.value.trim();
-  if(v&&!/^\d+:\d+:\d+$/.test(v)){i.style.borderColor='var(--bad)';return}
-  setFix(i.dataset.k,'loc',v);show()});
-document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select')||e.ctrlKey||e.metaKey||e.altKey)return;
-  if(e.key==='<'||e.key===','||e.code==='Comma'||e.key==='ArrowLeft'){e.preventDefault();setPage(page-1)}
-  else if(e.key==='>'||e.key==='.'||e.code==='Period'||e.key==='ArrowRight'){e.preventDefault();setPage(page+1)}});
-$('#backup').onclick=async()=>{const txt=JSON.stringify({app:'quron-sozlari',saved:new Date().toLocaleString('uz'),fixes},null,1);
-  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download='quron_sozlari_tuzatishlar.json';document.body.appendChild(a);a.click();a.remove();$('#copied').textContent='Zaxira fayl yuklab olindi'}catch(e){}
-  try{await navigator.clipboard.writeText(txt);$('#copied').textContent+=' (nusxasi ham olindi)'}catch(e){}};
-$('#tok').value=token;
-$('#tokbtn').onclick=async()=>{token=$('#tok').value.trim();try{localStorage.setItem('qw-token',token)}catch(e){}
-  try{const r=await fetch('/api/check',{headers:{'X-Edit-Token':token}});const j=await r.json().catch(()=>({}));
-    $('#tokmsg').textContent=r.ok?'✓ Parol to\'g\'ri':'⚠ '+(j.error||'Xato');$('#tokmsg').style.color=r.ok?'var(--ok)':'var(--bad)';if(r.ok)flush()}
-  catch(e){$('#tokmsg').textContent='⚠ Serverga ulanib bo\'lmadi'}};
-$('#restore').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());const src=j.fixes||j;let n=0;
-  for(const k in src){const v=typeof src[k]==='string'?{loc:src[k]}:src[k];if(/^\d+-\d+$/.test(k)&&v&&(v.loc||v.word)){fixes[k]={loc:v.loc,word:v.word};pending.add(k);n++}}
-  save();show();$('#copied').textContent=`${n} ta tuzatish tiklandi`}catch(err){$('#copied').textContent='Faylni o\'qib bo\'lmadi'}e.target.value=''};
-$('#copy').onclick=async()=>{const lines=['sahifa,tartib,soz,joy,audio'];for(const r of D){const f=fixes[key(r)];if(f){const L=f.loc||r[5];lines.push([r[0],r[1],f.word||r[3],L,url(L)].join(','))}}
-  const txt=lines.join('\n');const ta=$('#csv');ta.hidden=false;ta.value=txt;
-  try{await navigator.clipboard.writeText(txt);$('#copied').textContent=`${lines.length-1} ta tuzatish nusxalandi`}catch(e){ta.select();$('#copied').textContent='Matnni pastdan nusxalang'}};
-(async()=>{
-  try{
-    const res=await fetch('data.json');const reader=res.body.getReader();let got=0,chunks=[];
-    for(;;){const {done,value}=await reader.read();if(done)break;chunks.push(value);got+=value.length;$('#load').textContent=`Ma'lumot yuklanmoqda… ${(got/1048576).toFixed(1)} MB`}
-    D=JSON.parse(new TextDecoder().decode(await new Blob(chunks).arrayBuffer()));
-  }catch(e){$('#list').innerHTML='<p class="empty">Ma\'lumotni yuklab bo\'lmadi. Sahifani yangilang.</p>';return}
-  for(const r of D){if(!byPage.has(r[0]))byPage.set(r[0],[]);byPage.get(r[0]).push(r)}
-  try{const r=await fetch('/api/fixes',{cache:'no-store'});const j=await r.json();const S=j.fixes||{};editable=j.editable;
-    for(const k in fixes){if(!(k in S)&&!pending.has(k))pending.add(k)}
-    for(const k in S){if(!pending.has(k)){const v=S[k];fixes[k]={};if(v.loc)fixes[k].loc=v.loc;if(v.word)fixes[k].word=v.word}}
-    storeLocal();
-    if(!editable)status('Serverda tahrirlash yopiq (EDIT_TOKEN o\'rnatilmagan)',true);
-    else if(pending.size)flush();
-  }catch(e){status('⚠ Serverdan tuzatishlarni olib bo\'lmadi — brauzerdagi nusxa ko\'rsatilmoqda',true)}
-  const c={yuqori:0,"o'rta":0,past:0,topilmadi:0};D.forEach(r=>c[r[6]]++);
-  if(nfix()&&!pending.size&&editable)status(`✓ ${nfix()} ta tuzatish serverda`);
-  $('#stats').innerHTML=`<span><b>${D.length.toLocaleString('uz')}</b>so'z</span><span><b>${c.yuqori.toLocaleString('uz')}</b>ishonchli</span><span><b>${(c["o'rta"]+c.past).toLocaleString('uz')}</b>tekshirish kerak</span><span><b>${c.topilmadi}</b>topilmadi</span><span><b>1862</b>sahifa</span>`;
-  let p=1;try{p=+localStorage.getItem('qw-page')||1}catch(e){}
-  setPage(p);
-})();
-}
-</script>
+    .crop {
+      width: 150px;
+      background-repeat: no-repeat;
+      border: 1px solid var(--soft);
+      border-radius: 4px;
+      background-color: #fff
+    }
+
+    .word {
+      font-size: 30px;
+      line-height: 1.3;
+      text-align: right
+    }
+
+    input.word {
+      width: 100%;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      background: transparent;
+      padding: 6px 8px;
+      min-height: 64px;
+      height: auto;
+      line-height: 1.65;
+    }
+
+    input.word:hover {
+      border-color: var(--soft)
+    }
+
+    input.word:focus {
+      border-color: var(--rule);
+      background: var(--card)
+    }
+
+    input.word.ed {
+      color: var(--ok)
+    }
+
+    .keys {
+      font-size: 12px;
+      color: var(--mut)
+    }
+
+    #saved {
+      color: var(--ok);
+      font-size: 13px
+    }
+
+    .meta {
+      font-size: 13px;
+      color: var(--mut);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 14px;
+      margin-top: 2px
+    }
+
+    .meta .ar {
+      font-size: 16px;
+      color: var(--ink)
+    }
+
+    .locs {
+      font-size: 12px;
+      color: var(--mut);
+      margin-top: 3px;
+      overflow-wrap: anywhere
+    }
+
+    .act {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: stretch
+    }
+
+    .play {
+      border: 0;
+      cursor: pointer;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 44px;
+      border-radius: 8px;
+      background: var(--rule);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600
+    }
+
+    .play svg {
+      width: 14px;
+      height: 14px
+    }
+
+    .play.on {
+      background: var(--ok)
+    }
+
+    .play.err {
+      background: var(--bad)
+    }
+
+    .fix {
+      display: flex;
+      gap: 6px
+    }
+
+    .fix input {
+      width: 100%;
+      height: 36px;
+      border: 1px solid var(--soft);
+      border-radius: 6px;
+      padding: 0 8px;
+      background: var(--card);
+      font-size: 14px
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 600
+    }
+
+    .b-yuqori {
+      color: var(--ok)
+    }
+
+    .b-orta {
+      color: var(--mid)
+    }
+
+    .b-past,
+    .b-topilmadi {
+      color: var(--bad)
+    }
+
+    .pghead {
+      margin: 22px 0 2px;
+      font-size: 14px;
+      color: var(--rule);
+      font-weight: 600;
+      border-bottom: 3px double var(--rule);
+      padding-bottom: 4px
+    }
+
+    .empty {
+      padding: 40px 0;
+      color: var(--mut)
+    }
+
+    @media(max-width:640px) {
+      .row {
+        grid-template-columns: 120px minmax(0, 1fr)
+      }
+
+      .act {
+        grid-column: 1/-1
+      }
+
+      .crop {
+        width: 120px;
+        background-size: 120px auto !important
+      }
+
+      .word {
+        font-size: 26px
+      }
+    }
+  </style>
+  <main class="list" id="list">
+    <p class="empty" id="load">Ma'lumot yuklanmoqda…</p>
+  </main>
+
+  <style>
+    .foot {
+      padding: 20px max(4vw, 16px) 40px;
+      border-top: 2px solid var(--rule);
+      color: var(--mut);
+      font-size: 14px;
+      max-width: 1240px
+    }
+
+    .foot textarea {
+      width: 100%;
+      min-height: 90px;
+      margin-top: 8px;
+      border: 1px solid var(--soft);
+      border-radius: 6px;
+      background: var(--card);
+      font: 13px/1.4 ui-monospace, monospace;
+      padding: 8px
+    }
+  </style>
+  <footer class="foot">
+    <p><b>Tuzatishlar.</b> Arabcha so'zni bosib, to'g'rilab yozing. Audio joyini esa o'ng tomondagi maydonga
+      <code>sura:oyat:so'z</code> ko'rinishida yozing. Har bir tuzatish darhol shu brauzerda saqlanadi serverga
+      yuboriladi: sahifani istalgan qurilmada ochganda ham joyida turadi. Internet uzilsa, tuzatish brauzerda kutib
+      turadi va keyin yuboriladi.</p>
+    <p><label for="tok"><b>Tahrirlash paroli</b> (Railway'dagi EDIT_TOKEN):</label><br>
+      <input id="tok" type="password" autocomplete="current-password"
+        style="height:44px;border:1px solid var(--rule);border-radius:8px;padding:0 10px;background:var(--card);font-size:16px;width:min(320px,100%)">
+      <button class="btn" id="tokbtn">Saqlash va tekshirish</button> <span id="tokmsg"></span>
+    </p>
+    <p><button class="btn" id="backup">Zaxira faylga saqlash</button> <label class="btn"
+        style="display:inline-flex;align-items:center">Zaxiradan tiklash<input type="file" id="restore"
+          accept=".json,application/json" hidden></label> <button class="btn" id="copy">Tuzatishlarni CSV qilib
+        nusxalash</button> <span id="copied"></span></p>
+    <textarea id="csv" readonly aria-label="Tuzatishlar CSV" hidden></textarea>
+    <p>Ma'lumot manbalari: kitob skanerlari (OCR), Quranic Arabic Corpus (corpus.quran.com), audio —
+      audios.quranwbw.com. "Tekshirish kerak" belgisi avtomatik moslashtirish ishonchsiz bo'lgan qatorlarni ko'rsatadi.
+    </p>
+  </footer>
+
+  <script>
+    {
+      const $ = s => document.querySelector(s);
+      const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      let D = [], byPage = new Map(), fixes = {}, mode = 'all', page = 1;
+      try { fixes = JSON.parse(localStorage.getItem('qw-fixes') || '{}') } catch (e) { fixes = {} }
+      for (const k in fixes) { if (typeof fixes[k] === 'string') fixes[k] = { loc: fixes[k] } }
+      const nfix = () => Object.keys(fixes).length;
+      let token = '', pending = new Set(), timer = null, editable = true;
+      try { token = localStorage.getItem('qw-token') || ''; pending = new Set(JSON.parse(localStorage.getItem('qw-pending') || '[]')) } catch (e) { }
+      const status = (t, bad) => { const el = $('#saved'); el.textContent = t; el.style.color = bad ? 'var(--bad)' : 'var(--ok)' };
+      const storeLocal = () => { try { localStorage.setItem('qw-fixes', JSON.stringify(fixes)); localStorage.setItem('qw-pending', JSON.stringify([...pending])) } catch (e) { } };
+      async function flush() {
+        clearTimeout(timer); timer = null;
+        if (!pending.size) return;
+        if (!token) { status(`Parol kiritilmagan — ${pending.size} ta tuzatish hozircha faqat shu brauzerda (pastda parolni kiriting)`, true); return }
+        const keys = [...pending]; const body = keys.map(k => ({ key: k, loc: (fixes[k] || {}).loc || '', word: (fixes[k] || {}).word || '' }));
+        status('Saqlanmoqda…');
+        try {
+          const r = await fetch('/api/fixes', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Edit-Token': token }, body: JSON.stringify(body) });
+          const j = await r.json().catch(() => ({}));
+          if (!r.ok) { status(`⚠ Serverga saqlanmadi: ${j.error || r.status}. Tuzatish shu brauzerda turibdi.`, true); return }
+          keys.forEach(k => pending.delete(k)); storeLocal();
+          status(`✓ serverga saqlandi (${nfix()} ta tuzatish)`);
+        } catch (e) { status('⚠ Internet yo\'q — tuzatish shu brauzerda turibdi, keyinroq yuboriladi', true); timer = setTimeout(flush, 15000) }
+      }
+      const save = (k) => { if (k) pending.add(k); storeLocal(); clearTimeout(timer); timer = setTimeout(flush, 700); status('Saqlanmoqda…') };
+      window.addEventListener('online', flush);
+      window.addEventListener('beforeunload', e => { if (pending.size && token) { flush() } });
+      const fx = r => fixes[key(r)] || {};
+      function setFix(k, field, v) { const f = Object.assign({}, fixes[k]); delete f.updated; if (v) f[field] = v; else delete f[field]; if (f.loc || f.word) fixes[k] = f; else delete fixes[k]; save(k) }
+      const CL = { yuqori: 'yuqori', "o'rta": 'orta', past: 'past', topilmadi: 'topilmadi' };
+      const LB = { yuqori: 'Ishonchli', "o'rta": 'Tekshiring', past: 'Tekshiring', topilmadi: 'Topilmadi' };
+      const url = l => { const m = /^(\d+):(\d+):(\d+)$/.exec(l || ''); if (!m) return ''; const p = (n) => String(n).padStart(3, '0'); return `https://audios.quranwbw.com/words/${+m[1]}/${p(m[1])}_${p(m[2])}_${p(m[3])}.mp3` };
+      const key = r => r[0] + '-' + r[1];
+      const strip = s => s.normalize('NFC').replace(/[ؐ-ًؚ-ٰٟۖ-ۭـ]/g, '').replace(/[أإآٱ]/g, 'ا');
+      const play = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z" fill="currentColor"/></svg>';
+      function rowHTML(r, i) {
+        const [pg, ser, cnt, word, root, loc, conf, note, locs, sh, y, h] = r;
+        const F = fx(r), f = F.loc || F.word, L = F.loc || loc, u = url(L);
+        const crop = sh == null ? '<div class="crop" style="height:40px"></div>' : `<div class="crop" style="height:${h}px;background-image:url(s/${String(sh).padStart(2, '0')}.jpg);background-position:0 -${y}px" role="img" aria-label="Kitobdagi so'z rasmi"></div>`;
+        const ls = locs.split(' ');
+        return `<div class="row">${crop}<div><input class="word ar${F.word ? ' ed' : ''}" data-w="${esc(key(r))}" value="${esc(F.word || word)}" placeholder="—" aria-label="Arabcha so'z" title="${F.word ? 'Asl: ' + esc(word) : 'Bosib tahrirlang'}">
+  <div class="meta"><span>№ ${esc(ser)}</span><span>soni: ${esc(cnt ?? '?')}</span>${root ? `<span>ildiz: <span class="ar">${esc(root)}</span></span>` : ''}<span class="badge b-${f ? 'yuqori' : CL[conf]}">${f ? 'Tuzatilgan' : LB[conf]}</span>${note && !f ? `<span>${esc(note)}</span>` : ''}</div>
+  <div class="locs">Kitobdagi joylar: ${esc(ls.slice(0, 12).join(', '))}${ls.length > 12 ? ` … (+${ls.length - 12})` : ''}</div></div>
+  <div class="act">${u ? `<button class="play" data-u="${u}">${play} ${esc(L)}</button>` : '<span class="play" style="opacity:.4">audio yo\'q</span>'}
+  <div class="fix"><input data-k="${esc(key(r))}" value="${esc(F.loc || '')}" placeholder="Tuzatish: s:o:s" aria-label="To'g'ri joy"></div></div></div>`;
+      }
+      function show() {
+        const q = $('#q').value.trim(); let rows, head = '';
+        const pass = r => mode === 'all' || (mode === 'check' && !fixes[key(r)] && r[6] !== 'yuqori') || (mode === 'fixed' && !!fixes[key(r)]);
+        if (q) {
+          const n = strip(q); const isLoc = /^\d+:\d+(:\d+)?$/.test(q);
+          rows = D.filter(r => pass(r) && (isLoc ? (' ' + r[8] + ' ').includes(' ' + q.split(':').slice(0, 2).join(':') + ' ') || r[5].startsWith(q) : (strip(fx(r).word || r[3]).includes(n) || strip(r[3]).includes(n) || strip(r[4]).includes(n))));
+          head = `"${q}" bo'yicha ${rows.length} ta natija` + (rows.length > 300 ? ' (birinchi 300 tasi)' : '');
+          rows = rows.slice(0, 300);
+        } else if (mode !== 'all') {
+          rows = D.filter(pass); head = `${rows.length} ta qator` + (rows.length > 300 ? ` · ${page}-sahifadan boshlab 300 tasi` : '');
+          const s = rows.findIndex(r => r[0] >= page); rows = rows.slice(Math.max(0, s), Math.max(0, s) + 300);
+        } else { rows = byPage.get(page) || []; head = `${page}-sahifa · ${rows.length} ta so'z` }
+        $('#info').textContent = head;
+        let out = '', last = null;
+        rows.forEach(r => { if (r[0] !== last) { out += `<div class="pghead">Kitob sahifasi ${r[0]}</div>`; last = r[0] } out += rowHTML(r) });
+        $('#list').innerHTML = out || '<p class="empty">Bu yerda so\'z yo\'q. Boshqa sahifani tanlang yoki qidiruvni o\'zgartiring.</p>';
+        try { localStorage.setItem('qw-page', page) } catch (e) { }
+      }
+      function setPage(p) { page = Math.min(1862, Math.max(1, p | 0 || 1)); $('#page').value = page; $('#q').value = ''; show(); window.scrollTo({ top: 0 }) }
+      let au = new Audio(), cur = null, queue = null;
+      function playBtn(b) { if (cur) cur.classList.remove('on'); cur = b; b.classList.add('on'); b.classList.remove('err'); au.src = b.dataset.u; au.play().catch(() => { b.classList.add('err') }) }
+      au.onended = () => { if (cur) cur.classList.remove('on'); if (queue) { const all = [...document.querySelectorAll('.play[data-u]')]; const i = all.indexOf(cur); if (i >= 0 && i < all.length - 1) { all[i + 1].scrollIntoView({ block: 'center' }); playBtn(all[i + 1]) } else { queue = null; $('#all').textContent = '▶ Sahifani ketma-ket tinglash' } } };
+      au.onerror = () => { if (cur) cur.classList.add('err'); if (queue) au.onended() };
+      $('#list').addEventListener('click', e => { const b = e.target.closest('.play[data-u]'); if (b) { queue = null; $('#all').textContent = '▶ Sahifani ketma-ket tinglash'; playBtn(b) } });
+      $('#all').onclick = () => { if (queue) { queue = null; au.pause(); $('#all').textContent = '▶ Sahifani ketma-ket tinglash'; return } const f = document.querySelector('.play[data-u]'); if (f) { queue = 1; $('#all').textContent = '■ To\'xtatish'; playBtn(f) } };
+      $('#prev').onclick = () => setPage(page - 1); $('#next').onclick = () => setPage(page + 1);
+      $('#page').onchange = e => setPage(+e.target.value);
+      let t; $('#q').oninput = () => { clearTimeout(t); t = setTimeout(show, 250) };
+      $('#chips').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; mode = b.dataset.c; for (const c of document.querySelectorAll('.chip')) c.setAttribute('aria-pressed', c === b); show() };
+      const orig = k => { const r = D.find(x => key(x) === k); return r ? r[3] : '' };
+      $('#list').addEventListener('input', e => {
+        const w = e.target.closest('input[data-w]'); if (!w) return; const v = w.value.trim();
+        setFix(w.dataset.w, 'word', v && v !== orig(w.dataset.w) ? v : ''); w.classList.toggle('ed', !!(fixes[w.dataset.w] || {}).word)
+      });
+      $('#list').addEventListener('change', e => {
+        const i = e.target.closest('input[data-k]'); if (!i) return; const v = i.value.trim();
+        if (v && !/^\d+:\d+:\d+$/.test(v)) { i.style.borderColor = 'var(--bad)'; return }
+        setFix(i.dataset.k, 'loc', v); show()
+      });
+      document.addEventListener('keydown', e => {
+        if (e.target.closest('input,textarea,select') || e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.key === '<' || e.key === ',' || e.code === 'Comma' || e.key === 'ArrowLeft') { e.preventDefault(); setPage(page - 1) }
+        else if (e.key === '>' || e.key === '.' || e.code === 'Period' || e.key === 'ArrowRight') { e.preventDefault(); setPage(page + 1) }
+      });
+      $('#backup').onclick = async () => {
+        const txt = JSON.stringify({ app: 'quron-sozlari', saved: new Date().toLocaleString('uz'), fixes }, null, 1);
+        try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'application/json' })); a.download = 'quron_sozlari_tuzatishlar.json'; document.body.appendChild(a); a.click(); a.remove(); $('#copied').textContent = 'Zaxira fayl yuklab olindi' } catch (e) { }
+        try { await navigator.clipboard.writeText(txt); $('#copied').textContent += ' (nusxasi ham olindi)' } catch (e) { }
+      };
+      $('#tok').value = token;
+      $('#tokbtn').onclick = async () => {
+        token = $('#tok').value.trim(); try { localStorage.setItem('qw-token', token) } catch (e) { }
+        try {
+          const r = await fetch('/api/check', { headers: { 'X-Edit-Token': token } }); const j = await r.json().catch(() => ({}));
+          $('#tokmsg').textContent = r.ok ? '✓ Parol to\'g\'ri' : '⚠ ' + (j.error || 'Xato'); $('#tokmsg').style.color = r.ok ? 'var(--ok)' : 'var(--bad)'; if (r.ok) flush()
+        }
+        catch (e) { $('#tokmsg').textContent = '⚠ Serverga ulanib bo\'lmadi' }
+      };
+      $('#restore').onchange = async e => {
+        const f = e.target.files[0]; if (!f) return; try {
+          const j = JSON.parse(await f.text()); const src = j.fixes || j; let n = 0;
+          for (const k in src) { const v = typeof src[k] === 'string' ? { loc: src[k] } : src[k]; if (/^\d+-\d+$/.test(k) && v && (v.loc || v.word)) { fixes[k] = { loc: v.loc, word: v.word }; pending.add(k); n++ } }
+          save(); show(); $('#copied').textContent = `${n} ta tuzatish tiklandi`
+        } catch (err) { $('#copied').textContent = 'Faylni o\'qib bo\'lmadi' } e.target.value = ''
+      };
+      $('#copy').onclick = async () => {
+        const lines = ['sahifa,tartib,soz,joy,audio']; for (const r of D) { const f = fixes[key(r)]; if (f) { const L = f.loc || r[5]; lines.push([r[0], r[1], f.word || r[3], L, url(L)].join(',')) } }
+        const txt = lines.join('\n'); const ta = $('#csv'); ta.hidden = false; ta.value = txt;
+        try { await navigator.clipboard.writeText(txt); $('#copied').textContent = `${lines.length - 1} ta tuzatish nusxalandi` } catch (e) { ta.select(); $('#copied').textContent = 'Matnni pastdan nusxalang' }
+      };
+      (async () => {
+        try {
+          const res = await fetch('data.json'); const reader = res.body.getReader(); let got = 0, chunks = [];
+          for (; ;) { const { done, value } = await reader.read(); if (done) break; chunks.push(value); got += value.length; $('#load').textContent = `Ma'lumot yuklanmoqda… ${(got / 1048576).toFixed(1)} MB` }
+          D = JSON.parse(new TextDecoder().decode(await new Blob(chunks).arrayBuffer()));
+        } catch (e) { $('#list').innerHTML = '<p class="empty">Ma\'lumotni yuklab bo\'lmadi. Sahifani yangilang.</p>'; return }
+        for (const r of D) { if (!byPage.has(r[0])) byPage.set(r[0], []); byPage.get(r[0]).push(r) }
+        try {
+          const r = await fetch('/api/fixes', { cache: 'no-store' }); const j = await r.json(); const S = j.fixes || {}; editable = j.editable;
+          for (const k in fixes) { if (!(k in S) && !pending.has(k)) pending.add(k) }
+          for (const k in S) { if (!pending.has(k)) { const v = S[k]; fixes[k] = {}; if (v.loc) fixes[k].loc = v.loc; if (v.word) fixes[k].word = v.word } }
+          storeLocal();
+          if (!editable) status('Serverda tahrirlash yopiq (EDIT_TOKEN o\'rnatilmagan)', true);
+          else if (pending.size) flush();
+        } catch (e) { status('⚠ Serverdan tuzatishlarni olib bo\'lmadi — brauzerdagi nusxa ko\'rsatilmoqda', true) }
+        const c = { yuqori: 0, "o'rta": 0, past: 0, topilmadi: 0 }; D.forEach(r => c[r[6]]++);
+        if (nfix() && !pending.size && editable) status(`✓ ${nfix()} ta tuzatish serverda`);
+        $('#stats').innerHTML = `<span><b>${D.length.toLocaleString('uz')}</b>so'z</span><span><b>${c.yuqori.toLocaleString('uz')}</b>ishonchli</span><span><b>${(c["o'rta"] + c.past).toLocaleString('uz')}</b>tekshirish kerak</span><span><b>${c.topilmadi}</b>topilmadi</span><span><b>1862</b>sahifa</span>`;
+        let p = 1; try { p = +localStorage.getItem('qw-page') || 1 } catch (e) { }
+        setPage(p);
+      })();
+    }
+  </script>
 </body>
+
 </html>
