@@ -1,0 +1,1 @@
+# Qo'shimcha paket kerak emas: server faqat Python standart kutubxonasidan foydalanadi.
