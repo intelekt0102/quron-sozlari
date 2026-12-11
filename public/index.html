@@ -232,34 +232,34 @@
     }
 
 
-    input.word {
+input.word {
   width: 100%;
-  box-sizing: border-box;
-  height: 108px;
-  min-height: 108px;
-  padding: 24px 10px 16px;
+  height: 70px;
+  min-height: 70px;
+  padding: 14px 10px 10px;
   font-family: Amiri, "Noto Naskh Arabic", serif;
   font-size: 30px;
-  line-height: 1.9;
+  line-height: 1.4;
   text-align: right;
   direction: rtl;
   border: 1px solid transparent;
   border-radius: 6px;
   background: transparent;
 }
-    
-    input.word:hover {
-      border-color: var(--soft)
-    }
 
-    input.word:focus {
-      border-color: var(--rule);
-      background: var(--card)
-    }
+input.word:hover {
+  border-color: var(--soft);
+}
 
-    input.word.ed {
-      color: var(--ok)
-    }
+input.word:focus {
+  border-color: var(--rule);
+  background: var(--card);
+  outline: none;
+}
+
+input.word.ed {
+  color: var(--ok);
+}
 
     .keys {
       font-size: 12px;
@@ -392,6 +392,9 @@
   .word,
   input.word {
     font-size: 26px;
+    height: 64px;
+    min-height: 64px;
+    padding: 12px 8px 8px;
   }
 }
   </style>
