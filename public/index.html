@@ -233,24 +233,19 @@
 
 
     input.word {
-    width: 100%;
-    box-sizing: border-box;
-
-    height: 100px;
-    min-height: 100px;
-
-    padding: 18px 8px;
-
-    font-family: Amiri, "Noto Naskh Arabic", serif;
-    font-size: 30px;
-    line-height: 2.2;
-
-    text-align: right;
-    direction: rtl;
-
-    border: 1px solid transparent;
-    border-radius: 6px;
-    background: transparent;
+  width: 100%;
+  box-sizing: border-box;
+  height: 108px;
+  min-height: 108px;
+  padding: 24px 10px 16px;
+  font-family: Amiri, "Noto Naskh Arabic", serif;
+  font-size: 30px;
+  line-height: 1.9;
+  text-align: right;
+  direction: rtl;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
 }
     
     input.word:hover {
@@ -380,24 +375,25 @@
       color: var(--mut)
     }
 
-    @media(max-width:640px) {
-      .row {
-        grid-template-columns: 120px minmax(0, 1fr)
-      }
+@media(max-width:640px) {
+  .row {
+    grid-template-columns: 120px minmax(0, 1fr)
+  }
 
-      .act {
-        grid-column: 1/-1
-      }
+  .act {
+    grid-column: 1/-1
+  }
 
-      .crop {
-        width: 120px;
-        background-size: 120px auto !important
-      }
+  .crop {
+    width: 120px;
+    background-size: 120px auto !important
+  }
 
-      .word {
-        font-size: 26px
-      }
-    }
+  .word,
+  input.word {
+    font-size: 26px;
+  }
+}
   </style>
   <main class="list" id="list">
     <p class="empty" id="load">Ma'lumot yuklanmoqda…</p>
