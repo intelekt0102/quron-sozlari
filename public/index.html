@@ -231,20 +231,28 @@
       text-align: right;
     }
 
+
     input.word {
-      width: 100%;
-      border: 1px solid transparent;
-      border-radius: 6px;
-      background: transparent;
+    width: 100%;
+    box-sizing: border-box;
 
-      padding: 12px 8px;
+    height: 100px;
+    min-height: 100px;
 
-      min-height: 80px;
-      height: 80px;
+    padding: 18px 8px;
 
-      line-height: normal;
-      font-size: 30px;
-    }
+    font-family: Amiri, "Noto Naskh Arabic", serif;
+    font-size: 30px;
+    line-height: 2.2;
+
+    text-align: right;
+    direction: rtl;
+
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+}
+    
     input.word:hover {
       border-color: var(--soft)
     }
