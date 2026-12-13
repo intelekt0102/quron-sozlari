@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qur'on so'zlari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600&family=Amiri+Quran&family=Amiri:wght@400;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, warm study desk; one word at a time
+   IDEA: a flashcard set out of the book itself — each word sits inside the book's own blue cartouche
+   PICTURE: the large cartouche with the scanned word, centred, glowing like a tile
+   COLOUR and TYPE: white paper, Iznik tile blue, deep navy ink, gold for counts; Amiri Quran / Noto Sans
+   LAYOUT: slim top bar, the card in the middle, word strip below, edit panel underneath */
+:root{--af:"Scheherazade New","Amiri Quran",serif;color-scheme:light dark;--bg:light-dark(#f4f8fd,#0c1424);--card:light-dark(#ffffff,#131e33);--ink:light-dark(#132a56,#e6edf8);--mut:light-dark(#62708a,#93a2bd);--blue:light-dark(#2878c3,#5ea3e6);--pale:light-dark(#e3eefa,#1b2a45);--line:light-dark(#d5e3f3,#24365a);--word:light-dark(#132a56,#f2f6fc);--gold:light-dark(#a8721a,#e0b45a);--ok:light-dark(#1f7a4d,#5cc48f);--bad:light-dark(#b3261e,#f08a82)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topin{max-width:1000px;margin:auto;padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sec{display:flex;align-items:center;gap:10px;flex:1 1 220px}
+.let{width:44px;height:44px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center;font:700 26px/1 Amiri,serif;flex:none}
+.sec select{border:0;background:transparent;font-weight:600;font-size:17px;padding:4px 0;max-width:100%}
+.prog{font-size:13px;color:var(--mut)}
+.bar{height:4px;background:var(--pale);border-radius:2px;overflow:hidden;margin-top:3px;width:min(220px,40vw)}
+.bar i{display:block;height:100%;background:var(--blue);width:0;transition:width .25s}
+.tools{display:flex;gap:6px;align-items:center}
+.ib{height:44px;min-width:44px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:14px}
+.ib:hover{border-color:var(--blue)}
+.ib[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.srch{position:relative;flex:1 1 200px}
+.srch input{width:100%;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 12px;font-size:16px}
+.res{position:absolute;inset-inline:0;top:48px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(10,30,70,.18);max-height:60vh;overflow:auto;display:none}
+.res.on{display:block}
+.res button{display:flex;width:100%;align-items:center;gap:12px;padding:8px 12px;border:0;background:none;text-align:start;border-bottom:1px solid var(--line)}
+.res button:hover{background:var(--pale)}
+.res .t{width:90px;height:38px;flex:none}
+.res small{color:var(--mut)}
+</style>
+<header class="top"><div class="topin">
+  <div class="sec">
+    <div class="let" id="let">ء</div>
+    <div><select id="secsel" aria-label="Bo'lim"></select>
+      <div class="prog"><span id="prog">…</span><div class="bar"><i id="barf"></i></div></div></div>
+  </div>
+  <div class="srch"><input id="q" type="search" placeholder="Qidirish: so'z yoki 24:31" aria-label="Qidirish" autocomplete="off"><div class="res" id="res"></div></div>
+  <div class="tools">
+    <button class="ib" id="auto" aria-pressed="false" title="Har yangi so'zda audio o'zi o'ynasin">🔁 Avto</button>
+    <button class="ib" id="set" aria-label="Sozlamalar" title="Sozlamalar">⚙</button>
+  </div>
+</div></header>
+
+<style>
+main{max-width:1000px;margin:auto;padding:22px 16px 40px}
+.stage{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center;gap:10px}
+.nav{width:56px;height:56px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:26px;display:grid;place-items:center;box-shadow:0 4px 14px rgba(20,50,100,.08)}
+.nav:hover{border-color:var(--blue);color:var(--blue)}
+.card{background:var(--card);border-radius:28px;box-shadow:0 18px 50px rgba(20,50,110,.12),0 2px 0 var(--line);padding:26px 22px 22px;text-align:center;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:linear-gradient(90deg,var(--blue),#6fb3ec,var(--blue))}
+.num{position:absolute;top:18px;inset-inline-start:22px;font-size:13px;color:var(--mut)}
+.badge{position:absolute;top:16px;inset-inline-end:20px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:20px;background:var(--pale)}
+.b-ok{color:var(--ok)}.b-chk{color:var(--gold)}.b-bad{color:var(--bad)}
+.cart{position:relative;width:min(100%,820px);aspect-ratio:1033/515;margin:14px auto 4px;background:url(cartouche.png) center/contain no-repeat}
+.wimg{position:absolute;left:39.6%;right:39.6%;top:30.5%;bottom:30.5%;background:var(--word);-webkit-mask-size:contain;mask-size:contain;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;transition:opacity .2s,transform .25s}
+.wimg.in{animation:pop .35s ease-out}
+@keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+.fixed{font:44px/2.1 var(--af);color:var(--ink);direction:rtl;margin:-4px 0 0}.fixed.edt{color:var(--ok)}
+@media(max-width:640px){.fixed{font-size:36px}}
+.facts{display:flex;justify-content:center;gap:10px 26px;flex-wrap:wrap;margin:6px 0 18px;color:var(--mut);font-size:14px}
+.facts b{display:block;font-size:24px;color:var(--ink);line-height:1.2}
+.facts .gold b{color:var(--gold)}
+.acts{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.play{height:58px;padding:0 30px;border:0;border-radius:29px;background:var(--blue);color:#fff;font-size:18px;font-weight:600;display:inline-flex;align-items:center;gap:10px;box-shadow:0 8px 20px color-mix(in srgb,var(--blue) 35%,transparent)}
+.play svg{width:20px;height:20px}
+.play.on{animation:pulse 1s ease-in-out infinite}
+.play.err{background:var(--bad)}
+.play:disabled{opacity:.4;cursor:default;animation:none}
+@keyframes pulse{50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--blue) 18%,transparent)}}
+.learn{height:58px;padding:0 22px;border-radius:29px;border:2px solid var(--line);background:var(--card);font-weight:600}
+.learn[aria-pressed=true]{border-color:var(--ok);color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--card))}
+.hint{text-align:center;color:var(--mut);font-size:13px;margin-top:12px}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;font:12px/1.6 ui-monospace,monospace;background:var(--card)}
+@media(max-width:640px){.stage{grid-template-columns:minmax(0,1fr)}.stage>.nav{display:none}.card{padding:22px 12px 18px;border-radius:22px}.cart{width:150%;margin-inline:-25%;max-width:none}.facts b{font-size:20px}.play{height:52px;padding:0 22px}.learn{height:52px}.mnav{display:flex!important}}
+.mnav{display:none;justify-content:space-between;gap:10px;margin-top:12px}
+.mnav .nav{width:auto;flex:1;border-radius:14px;font-size:16px;height:48px}
+</style>
+<main>
+  <div class="stage">
+    <button class="nav" id="prev" aria-label="Oldingi so'z" title="Oldingi (<)">‹</button>
+    <article class="card" id="card">
+      <span class="num" id="num"></span><span class="badge" id="badge"></span>
+      <div class="cart"><div class="wimg" id="wimg" role="img" aria-label="So'z"></div></div>
+      <p class="fixed" id="fixed" lang="ar" dir="rtl"></p>
+      <div class="facts">
+        <div class="gold"><b id="cnt">–</b>marta keladi</div>
+        <div><b id="loc">–</b>sura : oyat</div>
+        <div><b id="bpage">–</b>kitob beti</div>
+      </div>
+      <div class="acts">
+        <button class="play" id="play"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3l13 7-13 7z" fill="currentColor"/></svg>Tinglash</button>
+        <button class="learn" id="learn" aria-pressed="false">✓ Yodladim</button>
+      </div>
+    </article>
+    <button class="nav" id="next" aria-label="Keyingi so'z" title="Keyingi (>)">›</button>
+  </div>
+  <div class="mnav"><button class="nav" id="prev2">‹ Oldingi</button><button class="nav" id="next2">Keyingi ›</button></div>
+  <p class="hint"><kbd>&lt;</kbd> <kbd>&gt;</kbd> yoki strelkalar — so'z almashtirish · <kbd>Probel</kbd> — tinglash · <kbd>Y</kbd> — yodladim · telefonda suring</p>
+
+<style>
+.strip{display:flex;gap:8px;justify-content:center;margin:18px 0 26px;overflow-x:auto;padding:4px}
+.strip button{flex:0 0 auto;width:104px;height:62px;border-radius:14px;border:1px solid var(--line);background:var(--card);position:relative;padding:8px}
+.strip button.cur{border:2px solid var(--blue);box-shadow:0 4px 12px color-mix(in srgb,var(--blue) 25%,transparent)}
+.strip button.lr::after{content:"✓";position:absolute;top:2px;inset-inline-end:6px;font-size:11px;color:var(--ok)}
+.t{display:block;width:100%;height:100%;background:var(--word);-webkit-mask-size:contain;mask-size:contain;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+@media(max-width:640px){.strip{justify-content:flex-start}.strip button{width:84px;height:52px}}
+</style>
+  <div class="strip" id="strip" aria-label="Yaqin so'zlar"></div>
+
+<style>
+.ed{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:0 18px}
+.ed summary{padding:14px 0;cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ed summary::-webkit-details-marker{display:none}
+.ed summary::after{content:"▾";color:var(--mut)}.ed[open] summary::after{content:"▴"}
+#saved{font-weight:400;font-size:13px;color:var(--ok)}
+.eg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 18px;align-items:start;padding:4px 0 18px}
+.orig{width:150px;border-radius:8px;border:1px solid var(--line);background-color:#fff;background-repeat:no-repeat}
+.lab{font-size:13px;color:var(--mut);margin:0 0 4px}
+.wed{display:block;width:100%;resize:none;overflow:hidden;font-family:var(--af);font-size:42px;line-height:2.3;height:calc(42px * 2.3 + 16px);padding:6px 16px;word-spacing:.15em;border:1px solid var(--line);border-radius:10px;background:var(--bg);text-align:right;direction:rtl;white-space:nowrap}
+.wed:focus{border-color:var(--blue);outline:none}.wed.edt{color:var(--ok)}
+.row2{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.row2 input{height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;font-size:16px;width:170px}
+.row2 input.bad{border-color:var(--bad)}
+.locs{font-size:13px;color:var(--mut);margin-top:10px;overflow-wrap:anywhere}
+@media(max-width:640px){.eg{grid-template-columns:minmax(0,1fr)}.wed{font-size:34px;height:calc(34px * 2.3 + 16px)}}
+</style>
+  <details class="ed" id="ed">
+    <summary><span>Tekshirish va tuzatish</span><span id="saved"></span></summary>
+    <div class="eg">
+      <div><p class="lab">Kitobdagi asl ko'rinish</p><div class="orig" id="orig"></div></div>
+      <div>
+        <p class="lab">Arabcha so'z (bosib to'g'rilang)</p>
+        <textarea class="wed" id="wed" rows="1" dir="rtl" lang="ar" spellcheck="false" aria-label="Arabcha so'z"></textarea>
+        <div class="row2">
+          <label><span class="lab" style="display:block">Audio joyi (sura:oyat:so'z)</span><input id="wloc" inputmode="numeric" placeholder="masalan 2:255:3"></label>
+          <label><span class="lab" style="display:block">Yozuv shrifti</span><select id="afont" style="height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px">
+            <option value='"Scheherazade New","Amiri Quran",serif'>Scheherazade</option>
+            <option value='"Amiri Quran",Amiri,serif'>Amiri Quran</option>
+            <option value='"Noto Naskh Arabic","Scheherazade New",serif'>Noto Naskh</option></select></label>
+          <label><span class="lab" style="display:block">Kitob betiga o'tish</span><input id="pgo" type="number" min="1" max="1862" placeholder="1–1862"></label>
+        </div>
+        <div class="locs" id="locs"></div>
+      </div>
+    </div>
+  </details>
+</main>
+
+<style>
+dialog{border:0;border-radius:20px;background:var(--card);color:var(--ink);padding:22px;width:min(520px,92vw);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(8,20,45,.45)}
+dialog h2{margin:0 0 14px;font-size:22px}
+dialog p{margin:0 0 14px;font-size:14px;color:var(--mut)}
+.dl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+dialog input[type=password]{height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;font-size:16px;flex:1 1 180px}
+.tg{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:15px}
+.tg input{width:20px;height:20px}
+textarea.csv{width:100%;min-height:80px;font:12px ui-monospace,monospace;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+</style>
+<dialog id="dlg">
+  <h2>Sozlamalar</h2>
+  <label class="tg"><input type="checkbox" id="optChk"> Faqat tekshirish kerak bo'lgan so'zlar orasida yurish</label>
+  <label class="tg"><input type="checkbox" id="optLr"> Yodlangan so'zlarni o'tkazib yuborish</label>
+  <p id="stats"></p>
+  <p><b style="color:var(--ink)">Tahrirlash paroli</b> (Railway'dagi EDIT_TOKEN)</p>
+  <div class="dl"><input type="password" id="tok" autocomplete="current-password"><button class="ib" id="tokbtn">Tekshirish</button></div>
+  <p id="tokmsg"></p>
+  <div class="dl">
+    <button class="ib" id="backup">Zaxira faylga saqlash</button>
+    <label class="ib">Zaxiradan tiklash<input type="file" id="restore" accept=".json,application/json" hidden></label>
+    <button class="ib" id="copy">CSV nusxalash</button>
+    <button class="ib" id="resetLr">Yodlanganlarni tozalash</button>
+  </div>
+  <p id="copied"></p>
+  <textarea class="csv" id="csv" hidden readonly></textarea>
+  <div class="dl" style="justify-content:flex-end;margin:6px 0 0"><button class="ib" id="close">Yopish</button></div>
+</dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const NAMES=["Hamza","Ba","Ta","Sa","Jim","Ho","Xo","Dal","Zal","Ro","Zay","Sin","Shin","Sod","Dod","To","Zo","Ayn","G‘ayn","Fa","Qof","Kaf","Lam","Mim","Nun","Ha","Vav","Ya"];
+const AR="ء ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي".split(' ');
+const rd=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+const wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let D=[],SEC=[],cur=0,fixes=rd('qw-fixes',{}),pending=new Set(rd('qw-pending',[])),learned=new Set(rd('qw-learned',[])),opt=rd('qw-opt',{auto:false,chk:false,lr:false}),token='',timer=null,editable=true;
+try{token=localStorage.getItem('qw-token')||''}catch(e){}
+for(const k in fixes){if(typeof fixes[k]==='string')fixes[k]={loc:fixes[k]}}
+const key=r=>r[0]+'-'+r[1];
+const pad=n=>String(n).padStart(3,'0');
+const url=l=>{const m=/^(\d+):(\d+):(\d+)$/.exec(l||'');return m?`https://audios.quranwbw.com/words/${+m[1]}/${pad(m[1])}_${pad(m[2])}_${pad(m[3])}.mp3`:''};
+const img=i=>`url(w/${String(i).padStart(5,'0')}.png)`;
+const strip=s=>String(s||'').normalize('NFC').replace(/[ؐ-ًؚ-ٰٟۖ-ۭـ]/g,'').replace(/[أإآٱ]/g,'ا');
+const secOf=i=>{let s=0;for(let k=0;k<SEC.length;k++)if(SEC[k].a<=i)s=k;return s};
+const isLearned=i=>learned.has(key(D[i]));
+const skip=i=>(opt.chk&&(D[i][6]==='yuqori'||fixes[key(D[i])]))||(opt.lr&&isLearned(i));
+const setM=(el,i)=>{const v=img(i);el.style.webkitMaskImage=v;el.style.maskImage=v};
+
+/* ---- server sync ---- */
+const status=(t,bad)=>{const el=$('#saved');el.textContent=t;el.style.color=bad?'var(--bad)':'var(--ok)'};
+const storeLocal=()=>{wr('qw-fixes',fixes);wr('qw-pending',[...pending])};
+async function flush(){
+  clearTimeout(timer);timer=null;if(!pending.size)return;
+  if(!token){status(`Parol kiritilmagan — ${pending.size} ta tuzatish hozircha shu brauzerda (⚙ sozlamalar)`,true);return}
+  const keys=[...pending];const body=keys.map(k=>({key:k,loc:(fixes[k]||{}).loc||'',word:(fixes[k]||{}).word||''}));
+  status('Saqlanmoqda…');
+  try{const r=await fetch('/api/fixes',{method:'POST',headers:{'Content-Type':'application/json','X-Edit-Token':token},body:JSON.stringify(body)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok){status(`⚠ Saqlanmadi: ${j.error||r.status}`,true);return}
+    keys.forEach(k=>pending.delete(k));storeLocal();status(`✓ serverga saqlandi (${Object.keys(fixes).length} ta tuzatish)`);
+  }catch(e){status('⚠ Internet yo‘q — keyinroq yuboriladi',true);timer=setTimeout(flush,15000)}
+}
+const save=k=>{if(k)pending.add(k);storeLocal();clearTimeout(timer);timer=setTimeout(flush,700);status('Saqlanmoqda…')};
+function setFix(k,field,v){const f=Object.assign({},fixes[k]);delete f.updated;if(v)f[field]=v;else delete f[field];if(f.loc||f.word)fixes[k]=f;else delete fixes[k];save(k)}
+addEventListener('online',flush);
+
+/* ---- audio ---- */
+const au=new Audio();
+function play(){const b=$('#play');const u=b.dataset.u;if(!u)return;b.classList.remove('err');b.classList.add('on');au.src=u;au.play().catch(()=>{b.classList.remove('on');b.classList.add('err')})}
+au.onended=()=>$('#play').classList.remove('on');
+au.onerror=()=>{const b=$('#play');b.classList.remove('on');b.classList.add('err')};
+
+/* ---- render ---- */
+function render(anim){
+  const r=D[cur],k=key(r),F=fixes[k]||{},L=F.loc||r[5],u=url(L),s=secOf(cur),S=SEC[s];
+  const w=$('#wimg');setM(w,cur);fitBox(w,cur);if(anim){w.classList.remove('in');void w.offsetWidth;w.classList.add('in')}
+  w.setAttribute('aria-label',F.word||r[3]);
+  const fx=$('#fixed');fx.textContent=F.word||r[3];fx.classList.toggle('edt',!!F.word);fx.title=F.word?'Tuzatilgan (asl: '+r[3]+')':'';
+  $('#num').textContent='№ '+r[1];
+  const b=$('#badge');
+  if(fixes[k]){b.textContent='Tuzatilgan';b.className='badge b-ok'}
+  else if(r[6]==='yuqori'){b.textContent='Ishonchli';b.className='badge b-ok'}
+  else if(r[6]==='topilmadi'){b.textContent='Joyi topilmadi';b.className='badge b-bad'}
+  else{b.textContent='Tekshirish kerak';b.className='badge b-chk'}
+  $('#cnt').textContent=r[2]??'?';
+  $('#loc').textContent=u?L.split(':').slice(0,2).join(':'):'—';
+  $('#bpage').textContent=r[0];
+  const p=$('#play');p.dataset.u=u;p.disabled=!u;p.classList.remove('on','err');au.pause();
+  $('#learn').setAttribute('aria-pressed',isLearned(cur));
+  $('#let').textContent=AR[s];$('#secsel').value=s;
+  const lr=D.slice(S.a,S.b).filter(x=>learned.has(key(x))).length;
+  $('#prog').textContent=`${cur-S.a+1} / ${S.b-S.a} · yodlangan ${lr}`;
+  $('#barf').style.width=((cur-S.a+1)/(S.b-S.a)*100)+'%';
+  // strip
+  const st=$('#strip');st.innerHTML='';
+  for(let j=Math.max(0,cur-3);j<=Math.min(D.length-1,cur+3);j++){
+    const bt=document.createElement('button');bt.className=(j===cur?'cur ':'')+(isLearned(j)?'lr':'');
+    bt.setAttribute('aria-label','So‘z № '+D[j][1]);bt.onclick=()=>go(j);
+    const t=document.createElement('span');t.className='t';setM(t,j);bt.append(t);st.append(bt);
+  }
+  // edit
+  const o=$('#orig');
+  if(r[9]!=null){o.style.height=r[11]+'px';o.style.backgroundImage=`url(s/${String(r[9]).padStart(2,'0')}.jpg)`;o.style.backgroundPosition=`0 -${r[10]}px`}
+  const we=$('#wed');we.value=F.word||r[3];we.classList.toggle('edt',!!F.word);we.title=F.word?'Asl: '+r[3]:'';
+  const wl=$('#wloc');wl.value=F.loc||'';wl.placeholder=r[5]||'s:o:s';wl.classList.remove('bad');
+  const ls=r[8]?r[8].split(' '):[];
+  $('#locs').textContent=ls.length?`Kitobdagi joylar (${ls.length}): ${ls.slice(0,30).join(', ')}${ls.length>30?' …':''}`:'Kitobdagi joylar o‘qilmagan';
+  for(const j of [cur+1,cur-1,cur+2])if(D[j]){const im=new Image();im.src=`w/${String(j).padStart(5,'0')}.png`}
+}
+// so'zni bezak ichidagi eng katta bo'sh to'rtburchakka joylash (x, y — chap/yuqori chekka foizi)
+const BOX=[[25.0,38.3],[37.1,37.3],[38.8,35.3],[39.6,30.5]];
+function fitBox(el,i){const im=new Image();im.onload=()=>{if(i!==cur)return;const r=im.naturalWidth/im.naturalHeight;let best=null;
+  for(const [x,y] of BOX){const w=(100-2*x)*1031,h=(100-2*y)*515,sc=Math.min(w/r,h);if(!best||sc>best[0])best=[sc,x,y]}
+  el.style.left=el.style.right=best[1]+'%';el.style.top=el.style.bottom=best[2]+'%'};im.src=`w/${String(i).padStart(5,'0')}.png`}
+function go(j,anim=true){if(j<0||j>=D.length)return;cur=j;render(anim);try{localStorage.setItem('qw-cur',cur)}catch(e){}
+  history.replaceState(null,'','#w'+(cur+1));if(opt.auto)play()}
+function nav(step){let j=cur+step;while(j>=0&&j<D.length&&skip(j))j+=step;if(j>=0&&j<D.length)go(j)}
+
+/* ---- controls ---- */
+$('#prev').onclick=$('#prev2').onclick=()=>nav(-1);
+$('#next').onclick=$('#next2').onclick=()=>nav(1);
+$('#play').onclick=play;
+$('#learn').onclick=()=>{const k=key(D[cur]);learned.has(k)?learned.delete(k):learned.add(k);wr('qw-learned',[...learned]);render(false)};
+$('#auto').onclick=()=>{opt.auto=!opt.auto;wr('qw-opt',opt);$('#auto').setAttribute('aria-pressed',opt.auto)};
+$('#secsel').onchange=e=>go(SEC[+e.target.value].a);
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('input,textarea,select')||e.ctrlKey||e.metaKey||e.altKey||$('#dlg').open)return;
+  if(e.key==='<'||e.key===','||e.code==='Comma'||e.key==='ArrowLeft'){e.preventDefault();nav(-1)}
+  else if(e.key==='>'||e.key==='.'||e.code==='Period'||e.key==='ArrowRight'){e.preventDefault();nav(1)}
+  else if(e.key===' '){e.preventDefault();play()}
+  else if(e.code==='KeyY'){$('#learn').click()}
+});
+let tx=null,ty=0;
+$('#card').addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+$('#card').addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy))nav(dx<0?1:-1)});
+// edit
+$('#wed').addEventListener('input',e=>{const r=D[cur],v=e.target.value.replace(/\s*\n\s*/g,' ').trim();setFix(key(r),'word',v&&v!==r[3]?v:'');
+  const F=fixes[key(r)]||{};e.target.classList.toggle('edt',!!F.word);$('#fixed').textContent=F.word||r[3];$('#fixed').classList.toggle('edt',!!F.word)});
+$('#wed').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}});
+$('#wloc').addEventListener('change',e=>{const v=e.target.value.trim();if(v&&!/^\d+:\d+:\d+$/.test(v)){e.target.classList.add('bad');return}setFix(key(D[cur]),'loc',v);render(false)});
+$('#pgo').addEventListener('change',e=>{const p=+e.target.value;const j=D.findIndex(r=>r[0]>=p);if(j>=0)go(j)});
+const setFont=v=>{document.documentElement.style.setProperty('--af',v);$('#afont').value=v};
+setFont(rd('qw-font','"Scheherazade New","Amiri Quran",serif'));
+$('#afont').onchange=e=>{setFont(e.target.value);wr('qw-font',e.target.value)};
+$('#ed').ontoggle=()=>wr('qw-edopen',$('#ed').open);
+// search
+let qt;
+$('#q').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(search,200)});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Escape'){$('#res').classList.remove('on');e.target.blur()}});
+document.addEventListener('click',e=>{if(!e.target.closest('.srch'))$('#res').classList.remove('on')});
+function search(){
+  const q=$('#q').value.trim(),box=$('#res');box.innerHTML='';if(!q){box.classList.remove('on');return}
+  const isLoc=/^\d+:\d+(:\d+)?$/.test(q),n=strip(q),out=[];
+  for(let i=0;i<D.length&&out.length<40;i++){const r=D[i],F=fixes[key(r)]||{};
+    if(isLoc?((' '+r[8]+' ').includes(' '+q.split(':').slice(0,2).join(':')+' ')||(F.loc||r[5]).startsWith(q)):(strip(F.word||r[3]).includes(n)||strip(r[4]).includes(n)))out.push(i)}
+  if(!out.length){const p=document.createElement('p');p.style.cssText='padding:12px;margin:0;color:var(--mut)';p.textContent='Hech narsa topilmadi';box.append(p)}
+  for(const i of out){const r=D[i],bt=document.createElement('button'),t=document.createElement('span');t.className='t';setM(t,i);
+    const tx=document.createElement('span');tx.innerHTML='<b></b><br><small></small>';tx.querySelector('b').textContent=NAMES[secOf(i)]+' · № '+r[1];
+    tx.querySelector('small').textContent=`${r[2]??'?'} marta · ${r[5]||'—'} · ${r[0]}-bet`;
+    bt.append(t,tx);bt.onclick=()=>{box.classList.remove('on');go(i)};box.append(bt)}
+  box.classList.add('on');
+}
+// settings dialog
+const dlg=$('#dlg');
+$('#set').onclick=()=>{$('#optChk').checked=opt.chk;$('#optLr').checked=opt.lr;$('#tok').value=token;
+  const ch=D.filter(r=>r[6]!=='yuqori'&&!fixes[key(r)]).length;
+  $('#stats').textContent=`Jami ${D.length.toLocaleString('uz')} so‘z · tuzatilgan ${Object.keys(fixes).length} · tekshirish kerak ${ch} · yodlangan ${learned.size}`;
+  try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
+$('#close').onclick=()=>dlg.close();
+$('#optChk').onchange=e=>{opt.chk=e.target.checked;wr('qw-opt',opt)};
+$('#optLr').onchange=e=>{opt.lr=e.target.checked;wr('qw-opt',opt)};
+$('#resetLr').onclick=()=>{learned.clear();wr('qw-learned',[]);render(false);$('#copied').textContent='Yodlanganlar ro‘yxati tozalandi'};
+$('#tokbtn').onclick=async()=>{token=$('#tok').value.trim();try{localStorage.setItem('qw-token',token)}catch(e){}
+  try{const r=await fetch('/api/check',{headers:{'X-Edit-Token':token}});const j=await r.json().catch(()=>({}));
+    $('#tokmsg').textContent=r.ok?'✓ Parol to‘g‘ri':'⚠ '+(j.error||'Xato');$('#tokmsg').style.color=r.ok?'var(--ok)':'var(--bad)';if(r.ok)flush()}
+  catch(e){$('#tokmsg').textContent='⚠ Serverga ulanib bo‘lmadi'}};
+$('#backup').onclick=()=>{const txt=JSON.stringify({app:'quron-sozlari',saved:new Date().toLocaleString('uz'),fixes,learned:[...learned]},null,1);
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download='quron_sozlari_tuzatishlar.json';document.body.append(a);a.click();a.remove();$('#copied').textContent='Zaxira fayl yuklab olindi'};
+$('#restore').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());const src=j.fixes||j;let n=0;
+  for(const k in src){const v=typeof src[k]==='string'?{loc:src[k]}:src[k];if(/^\d+-\d+$/.test(k)&&v&&(v.loc||v.word)){fixes[k]={loc:v.loc,word:v.word};pending.add(k);n++}}
+  if(Array.isArray(j.learned)){j.learned.forEach(k=>learned.add(k));wr('qw-learned',[...learned])}
+  save();render(false);$('#copied').textContent=`${n} ta tuzatish tiklandi`}catch(err){$('#copied').textContent='Faylni o‘qib bo‘lmadi'}e.target.value=''};
+$('#copy').onclick=async()=>{const lines=['sahifa,tartib,soz,joy,audio'];for(const r of D){const f=fixes[key(r)];if(f){const L=f.loc||r[5];lines.push([r[0],r[1],f.word||r[3],L,url(L)].join(','))}}
+  const txt=lines.join('\n'),ta=$('#csv');ta.hidden=false;ta.value=txt;
+  try{await navigator.clipboard.writeText(txt);$('#copied').textContent=`${lines.length-1} ta tuzatish nusxalandi`}catch(e){ta.select();$('#copied').textContent='Matnni pastdan nusxalang'}};
+
+/* ---- start ---- */
+(async()=>{
+  try{D=await (await fetch('data.json')).json()}catch(e){$('#prog').textContent='Ma‘lumotni yuklab bo‘lmadi';return}
+  for(let i=0;i<D.length;i++){if(D[i][1]===1||!SEC.length)SEC.push({a:i,b:D.length});if(SEC.length>1)SEC[SEC.length-2].b=SEC[SEC.length-1].a}
+  $('#secsel').innerHTML=SEC.map((s,k)=>`<option value="${k}">${NAMES[k]||k} harfi · ${s.b-s.a} so‘z</option>`).join('');
+  $('#auto').setAttribute('aria-pressed',!!opt.auto);
+  $('#ed').open=!!rd('qw-edopen',false);
+  const h=/^#w(\d+)$/.exec(location.hash);let start=h?+h[1]-1:+(localStorage.getItem('qw-cur')||0);
+  if(!(start>=0&&start<D.length))start=0;cur=start;render(true);
+  try{const r=await fetch('/api/fixes',{cache:'no-store'});const j=await r.json();const S=j.fixes||{};editable=j.editable;
+    for(const k in fixes){if(!(k in S)&&!pending.has(k))pending.add(k)}
+    for(const k in S){if(!pending.has(k)){const v=S[k];fixes[k]={};if(v.loc)fixes[k].loc=v.loc;if(v.word)fixes[k].word=v.word}}
+    storeLocal();render(false);
+    if(!editable)status('Serverda tahrirlash yopiq',true);else if(pending.size)flush();else status(`✓ ${Object.keys(fixes).length} ta tuzatish serverda`);
+  }catch(e){status('⚠ Serverdan tuzatishlarni olib bo‘lmadi',true)}
+  addEventListener('hashchange',()=>{const m=/^#w(\d+)$/.exec(location.hash);if(m&&+m[1]-1!==cur)go(+m[1]-1)});
+})();
+}
+</script>
+</body>
+</html>
