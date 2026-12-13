@@ -73,7 +73,8 @@ main{max-width:1000px;margin:auto;padding:22px 16px 40px}
 .wimg{position:absolute;left:39.6%;right:39.6%;top:30.5%;bottom:30.5%;background:var(--word);-webkit-mask-size:contain;mask-size:contain;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;transition:opacity .2s,transform .25s}
 .wimg.in{animation:pop .35s ease-out}
 @keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
-.fixed{font:38px/2.2 var(--af);color:var(--ok);direction:rtl;min-height:0;margin:0}
+.fixed{font:44px/2.1 var(--af);color:var(--ink);direction:rtl;margin:-4px 0 0}.fixed.edt{color:var(--ok)}
+@media(max-width:640px){.fixed{font-size:36px}}
 .facts{display:flex;justify-content:center;gap:10px 26px;flex-wrap:wrap;margin:6px 0 18px;color:var(--mut);font-size:14px}
 .facts b{display:block;font-size:24px;color:var(--ink);line-height:1.2}
 .facts .gold b{color:var(--gold)}
@@ -98,7 +99,7 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;paddi
     <article class="card" id="card">
       <span class="num" id="num"></span><span class="badge" id="badge"></span>
       <div class="cart"><div class="wimg" id="wimg" role="img" aria-label="So'z"></div></div>
-      <p class="fixed" id="fixed" hidden></p>
+      <p class="fixed" id="fixed" lang="ar" dir="rtl"></p>
       <div class="facts">
         <div class="gold"><b id="cnt">–</b>marta keladi</div>
         <div><b id="loc">–</b>sura : oyat</div>
@@ -241,7 +242,7 @@ function render(anim){
   const r=D[cur],k=key(r),F=fixes[k]||{},L=F.loc||r[5],u=url(L),s=secOf(cur),S=SEC[s];
   const w=$('#wimg');setM(w,cur);fitBox(w,cur);if(anim){w.classList.remove('in');void w.offsetWidth;w.classList.add('in')}
   w.setAttribute('aria-label',F.word||r[3]);
-  const fx=$('#fixed');fx.hidden=!F.word;fx.textContent=F.word||'';
+  const fx=$('#fixed');fx.textContent=F.word||r[3];fx.classList.toggle('edt',!!F.word);fx.title=F.word?'Tuzatilgan (asl: '+r[3]+')':'';
   $('#num').textContent='№ '+r[1];
   const b=$('#badge');
   if(fixes[k]){b.textContent='Tuzatilgan';b.className='badge b-ok'}
@@ -301,7 +302,7 @@ $('#card').addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touche
 $('#card').addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy))nav(dx<0?1:-1)});
 // edit
 $('#wed').addEventListener('input',e=>{const r=D[cur],v=e.target.value.replace(/\s*\n\s*/g,' ').trim();setFix(key(r),'word',v&&v!==r[3]?v:'');
-  const F=fixes[key(r)]||{};e.target.classList.toggle('edt',!!F.word);$('#fixed').hidden=!F.word;$('#fixed').textContent=F.word||''});
+  const F=fixes[key(r)]||{};e.target.classList.toggle('edt',!!F.word);$('#fixed').textContent=F.word||r[3];$('#fixed').classList.toggle('edt',!!F.word)});
 $('#wed').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}});
 $('#wloc').addEventListener('change',e=>{const v=e.target.value.trim();if(v&&!/^\d+:\d+:\d+$/.test(v)){e.target.classList.add('bad');return}setFix(key(D[cur]),'loc',v);render(false)});
 $('#pgo').addEventListener('change',e=>{const p=+e.target.value;const j=D.findIndex(r=>r[0]>=p);if(j>=0)go(j)});
