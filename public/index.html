@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Qur'on so'zlari</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600&family=Amiri+Quran&family=Amiri:wght@400;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm, warm study desk; one word at a time
    IDEA: a flashcard set out of the book itself — each word sits inside the book's own blue cartouche
    PICTURE: the large cartouche with the scanned word, centred, glowing like a tile
    COLOUR and TYPE: white paper, Iznik tile blue, deep navy ink, gold for counts; Amiri Quran / Noto Sans
    LAYOUT: slim top bar, the card in the middle, word strip below, edit panel underneath */
-:root{color-scheme:light dark;--bg:light-dark(#f4f8fd,#0c1424);--card:light-dark(#ffffff,#131e33);--ink:light-dark(#132a56,#e6edf8);--mut:light-dark(#62708a,#93a2bd);--blue:light-dark(#2878c3,#5ea3e6);--pale:light-dark(#e3eefa,#1b2a45);--line:light-dark(#d5e3f3,#24365a);--word:light-dark(#132a56,#f2f6fc);--gold:light-dark(#a8721a,#e0b45a);--ok:light-dark(#1f7a4d,#5cc48f);--bad:light-dark(#b3261e,#f08a82)}
+:root{--af:"Scheherazade New","Amiri Quran",serif;color-scheme:light dark;--bg:light-dark(#f4f8fd,#0c1424);--card:light-dark(#ffffff,#131e33);--ink:light-dark(#132a56,#e6edf8);--mut:light-dark(#62708a,#93a2bd);--blue:light-dark(#2878c3,#5ea3e6);--pale:light-dark(#e3eefa,#1b2a45);--line:light-dark(#d5e3f3,#24365a);--word:light-dark(#132a56,#f2f6fc);--gold:light-dark(#a8721a,#e0b45a);--ok:light-dark(#1f7a4d,#5cc48f);--bad:light-dark(#b3261e,#f08a82)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
@@ -69,11 +69,11 @@ main{max-width:1000px;margin:auto;padding:22px 16px 40px}
 .num{position:absolute;top:18px;inset-inline-start:22px;font-size:13px;color:var(--mut)}
 .badge{position:absolute;top:16px;inset-inline-end:20px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:20px;background:var(--pale)}
 .b-ok{color:var(--ok)}.b-chk{color:var(--gold)}.b-bad{color:var(--bad)}
-.cart{position:relative;width:min(100%,680px);aspect-ratio:1033/515;margin:14px auto 4px;background:url(cartouche.png) center/contain no-repeat}
-.wimg{position:absolute;left:27%;right:27%;top:31%;bottom:29%;background:var(--word);-webkit-mask-size:contain;mask-size:contain;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;transition:opacity .2s,transform .25s}
+.cart{position:relative;width:min(100%,820px);aspect-ratio:1033/515;margin:14px auto 4px;background:url(cartouche.png) center/contain no-repeat}
+.wimg{position:absolute;left:39.6%;right:39.6%;top:30.5%;bottom:30.5%;background:var(--word);-webkit-mask-size:contain;mask-size:contain;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;transition:opacity .2s,transform .25s}
 .wimg.in{animation:pop .35s ease-out}
 @keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
-.fixed{font:30px/1.9 "Amiri Quran",Amiri,serif;color:var(--ok);direction:rtl;min-height:0;margin:0}
+.fixed{font:38px/2.2 var(--af);color:var(--ok);direction:rtl;min-height:0;margin:0}
 .facts{display:flex;justify-content:center;gap:10px 26px;flex-wrap:wrap;margin:6px 0 18px;color:var(--mut);font-size:14px}
 .facts b{display:block;font-size:24px;color:var(--ink);line-height:1.2}
 .facts .gold b{color:var(--gold)}
@@ -133,13 +133,13 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;paddi
 .eg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 18px;align-items:start;padding:4px 0 18px}
 .orig{width:150px;border-radius:8px;border:1px solid var(--line);background-color:#fff;background-repeat:no-repeat}
 .lab{font-size:13px;color:var(--mut);margin:0 0 4px}
-.wed{display:block;width:100%;resize:none;overflow:hidden;font-family:"Amiri Quran",Amiri,serif;font-size:32px;line-height:2.1;height:calc(32px * 2.1 + 14px);padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);text-align:right;direction:rtl;white-space:nowrap}
+.wed{display:block;width:100%;resize:none;overflow:hidden;font-family:var(--af);font-size:42px;line-height:2.3;height:calc(42px * 2.3 + 16px);padding:6px 16px;word-spacing:.15em;border:1px solid var(--line);border-radius:10px;background:var(--bg);text-align:right;direction:rtl;white-space:nowrap}
 .wed:focus{border-color:var(--blue);outline:none}.wed.edt{color:var(--ok)}
 .row2{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
 .row2 input{height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;font-size:16px;width:170px}
 .row2 input.bad{border-color:var(--bad)}
 .locs{font-size:13px;color:var(--mut);margin-top:10px;overflow-wrap:anywhere}
-@media(max-width:640px){.eg{grid-template-columns:minmax(0,1fr)}.wed{font-size:26px;height:calc(26px * 2.1 + 14px)}}
+@media(max-width:640px){.eg{grid-template-columns:minmax(0,1fr)}.wed{font-size:34px;height:calc(34px * 2.3 + 16px)}}
 </style>
   <details class="ed" id="ed">
     <summary><span>Tekshirish va tuzatish</span><span id="saved"></span></summary>
@@ -150,6 +150,10 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;paddi
         <textarea class="wed" id="wed" rows="1" dir="rtl" lang="ar" spellcheck="false" aria-label="Arabcha so'z"></textarea>
         <div class="row2">
           <label><span class="lab" style="display:block">Audio joyi (sura:oyat:so'z)</span><input id="wloc" inputmode="numeric" placeholder="masalan 2:255:3"></label>
+          <label><span class="lab" style="display:block">Yozuv shrifti</span><select id="afont" style="height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px">
+            <option value='"Scheherazade New","Amiri Quran",serif'>Scheherazade</option>
+            <option value='"Amiri Quran",Amiri,serif'>Amiri Quran</option>
+            <option value='"Noto Naskh Arabic","Scheherazade New",serif'>Noto Naskh</option></select></label>
           <label><span class="lab" style="display:block">Kitob betiga o'tish</span><input id="pgo" type="number" min="1" max="1862" placeholder="1–1862"></label>
         </div>
         <div class="locs" id="locs"></div>
@@ -235,7 +239,7 @@ au.onerror=()=>{const b=$('#play');b.classList.remove('on');b.classList.add('err
 /* ---- render ---- */
 function render(anim){
   const r=D[cur],k=key(r),F=fixes[k]||{},L=F.loc||r[5],u=url(L),s=secOf(cur),S=SEC[s];
-  const w=$('#wimg');setM(w,cur);if(anim){w.classList.remove('in');void w.offsetWidth;w.classList.add('in')}
+  const w=$('#wimg');setM(w,cur);fitBox(w,cur);if(anim){w.classList.remove('in');void w.offsetWidth;w.classList.add('in')}
   w.setAttribute('aria-label',F.word||r[3]);
   const fx=$('#fixed');fx.hidden=!F.word;fx.textContent=F.word||'';
   $('#num').textContent='№ '+r[1];
@@ -269,6 +273,11 @@ function render(anim){
   $('#locs').textContent=ls.length?`Kitobdagi joylar (${ls.length}): ${ls.slice(0,30).join(', ')}${ls.length>30?' …':''}`:'Kitobdagi joylar o‘qilmagan';
   for(const j of [cur+1,cur-1,cur+2])if(D[j]){const im=new Image();im.src=`w/${String(j).padStart(5,'0')}.png`}
 }
+// so'zni bezak ichidagi eng katta bo'sh to'rtburchakka joylash (x, y — chap/yuqori chekka foizi)
+const BOX=[[25.0,38.3],[37.1,37.3],[38.8,35.3],[39.6,30.5]];
+function fitBox(el,i){const im=new Image();im.onload=()=>{if(i!==cur)return;const r=im.naturalWidth/im.naturalHeight;let best=null;
+  for(const [x,y] of BOX){const w=(100-2*x)*1031,h=(100-2*y)*515,sc=Math.min(w/r,h);if(!best||sc>best[0])best=[sc,x,y]}
+  el.style.left=el.style.right=best[1]+'%';el.style.top=el.style.bottom=best[2]+'%'};im.src=`w/${String(i).padStart(5,'0')}.png`}
 function go(j,anim=true){if(j<0||j>=D.length)return;cur=j;render(anim);try{localStorage.setItem('qw-cur',cur)}catch(e){}
   history.replaceState(null,'','#w'+(cur+1));if(opt.auto)play()}
 function nav(step){let j=cur+step;while(j>=0&&j<D.length&&skip(j))j+=step;if(j>=0&&j<D.length)go(j)}
@@ -296,6 +305,9 @@ $('#wed').addEventListener('input',e=>{const r=D[cur],v=e.target.value.replace(/
 $('#wed').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}});
 $('#wloc').addEventListener('change',e=>{const v=e.target.value.trim();if(v&&!/^\d+:\d+:\d+$/.test(v)){e.target.classList.add('bad');return}setFix(key(D[cur]),'loc',v);render(false)});
 $('#pgo').addEventListener('change',e=>{const p=+e.target.value;const j=D.findIndex(r=>r[0]>=p);if(j>=0)go(j)});
+const setFont=v=>{document.documentElement.style.setProperty('--af',v);$('#afont').value=v};
+setFont(rd('qw-font','"Scheherazade New","Amiri Quran",serif'));
+$('#afont').onchange=e=>{setFont(e.target.value);wr('qw-font',e.target.value)};
 $('#ed').ontoggle=()=>wr('qw-edopen',$('#ed').open);
 // search
 let qt;
